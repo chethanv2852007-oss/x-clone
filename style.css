@@ -1,0 +1,10 @@
+.password-wrapper {
+  display: flex;
+  gap: 8px;
+}
+.hidden{
+    display: none;
+}
+.center-input{
+  text-align: center;
+}

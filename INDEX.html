@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loginBox">
+    <form id="loginForm">
+        <div>
+            <input style="background-color: hsla(0, 80%, 28%, 0.678); color:black" type="text" class="center-input" id="loginUsername" name="loginUsername" placeholder="UserName" required></input>
+        </div>
+        <br>
+        <div>
+            <input type="password" class="center-input" id="loginPassword" name="loginPassword" placeholder="PASSWORD" required></input>
+            <div class="password-wrapper">
+            
+            <button type="button" id="loginToggle">Show</button>
+            </div>
+        </div>
+        <br>
+        <button type="submit">Log In</button>
+    </form>
+        <p>Don't Have An Account?<a href="#" id="showSignup">Sign up</a></p>
+    </div>
+    <div id="signupBox" class="hidden">
+        <form id="signupForm">
+        <div>
+            <input type="text" class="center-input" id="signupUsername" name="signupUsername" placeholder="UserName" required></input>
+        </div>
+        <br>
+        <div>
+            <input type="password" class="center-input" id="signupPassword" name="signupPassword" placeholder="PASSWORD" required></input>
+            <div class="password-wrapper">
+            <button type="button" id="signupToggle">Show</button>
+            </div>
+        </div>
+        <br>
+        <button type="submit">Sign Up</button>
+        </form>
+        <p>Already Have An Account<a href="#" id="showLogin">Log In</a></p>
+    </div>
+    </form>
+    <script src="script.js"></script>
+</body>
+</html>
