@@ -10,7 +10,7 @@
     <div id="loginBox">
     <form id="loginForm">
         <div>
-            <input style="background-color: hsla(0, 80%, 28%, 0.678); color:black" type="text" class="center-input" id="loginUsername" name="loginUsername" placeholder="UserName" required></input>
+            <input style="background-color: hsla(0, 80%, 28%, 0.678);" type="text" class="center-input" id="loginUsername" name="loginUsername" placeholder="UserName" required></input>
         </div>
         <br>
         <div>
@@ -29,6 +29,7 @@
         <form id="signupForm">
         <div>
             <input type="text" class="center-input" id="signupUsername" name="signupUsername" placeholder="UserName" required></input>
+            <p id="signupError" class="error"></p>
         </div>
         <br>
         <div>
@@ -43,6 +44,23 @@
         <p>Already Have An Account<a href="#" id="showLogin">Log In</a></p>
     </div>
     </form>
+    <div id="onboardingBox" class="hidden">
+        <h1>Welcome!</h1>
+        <p>You are logged in.</p>
+        <form id="onboardingForm">
+            <p>Your Handle: <span id="currentHandle"></span></p>
+            <label for="displayName">Display Name:</label>
+            <input type="text" id="displayName" name="displayName" placeholder="Enter your display name">
+            <br>
+            <label for="bio">Bio:</label>
+            <textarea id="bio" name="bio" rows="4" cols="50" placeholder="Tell us about yourself..."></textarea>
+            <br>
+            <h2>Follow Suggested Accounts</h2>
+            <div id="suggestedAccounts">
+                <!-- Suggested accounts will be populated here -->
+            </div>
+        </form>
+    </div>        
     <script src="script.js"></script>
 </body>
 </html>

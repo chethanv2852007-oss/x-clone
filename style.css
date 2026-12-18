@@ -1,3 +1,9 @@
+:root {
+  background-color: #FFFFFF;
+  color: #0F1419;
+  border: #EFF3F4;
+  blue: #1D9BF0;
+}
 .password-wrapper {
   display: flex;
   gap: 8px;
