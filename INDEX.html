@@ -10,7 +10,7 @@
     <div id="loginBox">
     <form id="loginForm">
         <div>
-            <input style="background-color: hsla(0, 80%, 28%, 0.678);" type="text" class="center-input" id="loginUsername" name="loginUsername" placeholder="UserName" required></input>
+            <input type="text" class="center-input" id="loginUsername" name="loginUsername" placeholder="UserName" required></input>
         </div>
         <br>
         <div>
@@ -22,6 +22,7 @@
         </div>
         <br>
         <button type="submit">Log In</button>
+        <p id="loginError" class="error"></p>
     </form>
         <p>Don't Have An Account?<a href="#" id="showSignup">Sign up</a></p>
     </div>
@@ -33,7 +34,7 @@
         </div>
         <br>
         <div>
-            <input type="password" class="center-input" id="signupPassword" name="signupPassword" placeholder="PASSWORD" required></input>
+            <input type="password" class="center-input" id="signupPassword" name="signupPassword" placeholder="PassWord" required></input>
             <div class="password-wrapper">
             <button type="button" id="signupToggle">Show</button>
             </div>
@@ -59,6 +60,8 @@
             <div id="suggestedAccounts">
                 <!-- Suggested accounts will be populated here -->
             </div>
+            <br>
+            <button type="submit">Finish Onboarding</button>
         </form>
     </div>        
     <script src="script.js"></script>
