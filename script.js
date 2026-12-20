@@ -28,7 +28,7 @@ loginToggleBtn.addEventListener("click", function () {
   } else {
     loginPasswordInput.type = "password";
     loginToggleBtn.textContent = "Show";
-  }
+  } 
 });
 
 const loginForm = document.querySelector("#loginForm");
@@ -54,9 +54,7 @@ loginForm.addEventListener("submit", function (event) {
   loginErrorText.textContent = "";
   currentHandle = foundUser.handle;
   loginBox.classList.add("hidden");
-  if (feedBox) {
-    feedBox.classList.remove("hidden");
-  }
+    homeBox.classList.remove("hidden");
   console.log(username, password);
 });
 
@@ -144,5 +142,5 @@ const finishOnboardingBtn = document.querySelector("#onboardingBox");
 finishOnboardingBtn.addEventListener("submit", function (event) {
   event.preventDefault();
   onboardingBox.classList.add("hidden");
-  // Show the feed box after onboarding
+  homeBox.classList.remove("hidden");
 });

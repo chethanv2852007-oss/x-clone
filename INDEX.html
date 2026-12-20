@@ -51,10 +51,10 @@
         <form id="onboardingForm">
             <p>Your Handle: <span id="currentHandle"></span></p>
             <label for="displayName">Display Name:</label>
-            <input type="text" id="displayName" name="displayName" placeholder="Enter your display name">
+            <input type="text" id="displayName" name="displayName" placeholder="Enter your display name" required></input>
             <br>
             <label for="bio">Bio:</label>
-            <textarea id="bio" name="bio" rows="4" cols="50" placeholder="Tell us about yourself..."></textarea>
+            <textarea id="bio" name="bio" rows="4" cols="50" placeholder="Tell us about yourself..." required></textarea>
             <br>
             <h2>Follow Suggested Accounts</h2>
             <div id="suggestedAccounts">
@@ -63,7 +63,34 @@
             <br>
             <button type="submit">Finish Onboarding</button>
         </form>
-    </div>        
+    </div>    
+    <div id="homeBox" class="hidden">
+  <div class="app">
+    <nav class="left">
+      <p>Home</p>
+      <p>Explore</p>
+      <p>Notifications</p>
+      <p>Bookmarks</p>
+      <p>Profile</p>
+    </nav>
+
+    <main class="center">
+        <div class="composer">
+            <textarea id="postInput" placeholder="What is happening?!"></textarea>
+            <span id="charCount">0/280</span>
+            <button id="postButton" type="button">Post</button>
+        </div>
+      <div id="feed">
+        <!-- Posts will be displayed here -->
+      </div>
+    </main>
+
+    <aside class="right">
+      <p>Search and trends go here</p>
+    </aside>
+  </div>
+</div>    
     <script src="script.js"></script>
+    <script src="script1.js"></script>
 </body>
 </html>
