@@ -10,17 +10,41 @@ box.addEventListener("input", function () {
     leftChar.style.color = "black";
   }
 });
-const posts=[{id: 1, handle: "@admin", name: "Admin Account", content: "This is the first post.", likes: 3}, {id: 2, handle: "@user", name: "User Account", content: "Hello, world!", likes: 5}, {id: 3, handle: "@test", name: "Test Account", content: "Testing 1, 2, 3...", likes: 2}];
+const posts=[{id: 1, handle: "@admin", name: "Admin Account", content: "This is the first post.", likes: 3, liked: false}, {id: 2, handle: "@user", name: "User Account", content: "Hello, world!", likes: 5, liked: false}, {id: 3, handle: "@test", name: "Test Account", content: "Testing 1, 2, 3...", likes: 2, liked: false}];
 function showPosts() {
   const feedBox = document.querySelector("#feed");
   feedBox.innerHTML = ""; // Clear existing posts
 for(let i=0; i<posts.length; i++){
   const post = posts[i];
+  console.log(post);
   feed.innerHTML += `
+  <div class="post">
     <strong>${post.handle}</strong> 
     <p>${post.content}</p>
-    <button type="button">Likes: ${post.likes}</button>
+    <button type="button" class="like-btn" data-id="${post.id}">${post.liked ? "Liked" : "Like"}:${post.likes}</button>;
+    <br>
+    </div>
   `;
+}
+const likebuttons = document.querySelectorAll(".like-btn");
+console.log(likebuttons.length);
+for(let k=0; k<likebuttons.length; k++){
+  likebuttons[k].addEventListener("click", function () {
+    const id=Number(likebuttons[k].getAttribute("data-id"));
+    for(let j=0; j<posts.length; j++){
+      if(posts[j].id===id){
+        if(posts[j].liked){
+        posts[j].likes--;
+        posts[j].liked = false;}
+        else{
+          posts[j].likes++;
+          posts[j].liked = true;
+        }
+        break;
+    }
+}
+    showPosts(); 
+  });
 }
 }
 showPosts();
@@ -35,3 +59,6 @@ box.value = "";
 charCount = 0;
 leftChar.textContent = `${charCount}/280`;
 });
+
+
+
