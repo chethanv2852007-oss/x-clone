@@ -1,8 +1,8 @@
 const takenHandles = ["admin", "user", "test"];
 const users = [
-  { handle: "admin", password: "admin123", name: "Admin Account", bio: "Admin account for testing purposes" },
-  { handle: "user", password: "user123", name: "User Account", bio: "User account for testing purposes" },
-  { handle: "test", password: "test123", name: "Test Account", bio: "Test account for testing purposes" }
+  { handle: "admin", password: "admin123", name: "Admin Account", bio: "Admin account for testing purposes", following: ["user", "test"] },
+  { handle: "user", password: "user123", name: "User Account", bio: "User account for testing purposes", following: ["admin"] },
+  { handle: "test", password: "test123", name: "Test Account", bio: "Test account for testing purposes", following: ["admin"] }
 ];
 const suggestedAccounts = [
   { handle: "admin", name: "Admin Account", bio: "Admin account for testing purposes" },
@@ -16,7 +16,7 @@ let currentPassword = "";
 const loginBox = document.querySelector("#loginBox");
 const signupBox = document.querySelector("#signupBox");
 const onboardingBox = document.querySelector("#onboardingBox");
-const feedBox = document.querySelector("#feedBox");
+const homeBox = document.querySelector("#homeBox");
 
 const loginPasswordInput = document.querySelector("#loginPassword");
 const loginToggleBtn = document.querySelector("#loginToggle");
@@ -52,9 +52,10 @@ loginForm.addEventListener("submit", function (event) {
   }
 
   loginErrorText.textContent = "";
-  currentHandle = foundUser.handle;
+  currentHandle = foundUser.handle.toLowerCase();
   loginBox.classList.add("hidden");
     homeBox.classList.remove("hidden");
+    showPosts();
   console.log(username, password);
 });
 
@@ -85,8 +86,8 @@ signupForm.addEventListener("submit", function (event) {
 
   errorText.textContent = "";
   takenHandles.push(username.toLowerCase());
-  users.push({ handle: username, password: password, name: username, bio: "This is a new user account." });
-  currentHandle = username;
+  users.push({ handle: username.toLowerCase(), password: password, name: username, bio: "This is a new user account.", following: [] });
+  currentHandle = username.toLowerCase();
   currentPassword = password;
   document.querySelector("#currentHandle").textContent = "@" + currentHandle;
   signupBox.classList.add("hidden");
@@ -138,9 +139,22 @@ suggestedAccounts.forEach(account => {
   suggestionsBox.appendChild(accountDiv);
 });
 
-const finishOnboardingBtn = document.querySelector("#onboardingBox");
-finishOnboardingBtn.addEventListener("submit", function (event) {
+const onboardingForm = document.querySelector("#onboardingForm");
+onboardingForm.addEventListener("submit", function (event) {
   event.preventDefault();
+
+  const user = getCurrentUser();
+  user.name = document.querySelector("#displayName").value.trim();
+  user.bio = document.querySelector("#bio").value.trim();
+  user.following = followedAccounts.slice();   // slice() makes a copy of the list
+
+  followedAccounts = [];                       // reset for the next sign up
+  const followBtns = document.querySelectorAll(".follow-btn");
+  for (let i = 0; i < followBtns.length; i++) {
+    followBtns[i].textContent = "Follow";
+  }
+
   onboardingBox.classList.add("hidden");
   homeBox.classList.remove("hidden");
-});
+  showPosts();
+}); 

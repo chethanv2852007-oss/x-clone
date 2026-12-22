@@ -67,14 +67,15 @@
     <div id="homeBox" class="hidden">
   <div class="app">
     <nav class="left">
-      <p>Home</p>
-      <p>Explore</p>
-      <p>Notifications</p>
-      <p>Bookmarks</p>
-      <p>Profile</p>
+      <button type="button" class="nav-item" data-page="home">Home</button><br>
+  <button type="button" class="nav-item" data-page="notifications">Notifications</button><br>
+  <button type="button" class="nav-item" data-page="bookmarks">Bookmarks</button><br>
+  <button type="button" class="nav-item" data-page="profile">Profile</button>
     </nav>
 
     <main class="center">
+        <section id="homePage" class="page">
+            <h1>Home</h1>
         <div class="composer">
             <textarea id="postInput" placeholder="What is happening?!"></textarea>
             <span id="charCount">0/280</span>
@@ -83,6 +84,39 @@
       <div id="feed">
         <!-- Posts will be displayed here -->
       </div>
+      </section>
+      <section id="profilePage" class="page hidden">
+        <div id="profileAvatar" class="avatar"></div>
+        <h2 id="profileHandle"></h2>
+        <p id="profileDisplayName"></p>
+        <p id="profileBio"></p>
+        <p id="profileJoined">Joined December 2026</p>
+        <button type="button" id="editProfileBtn">Edit Profile</button>
+<form id="editProfileForm" class="hidden">
+  <input type="text" id="editName" placeholder="Display name" required>
+  <textarea id="editBio" placeholder="Bio"></textarea>
+  <button type="submit">Save</button>
+  <button type="button" id="cancelEdit">Cancel</button>
+</form>
+
+<p>
+  <button type="button" id="showFollowersBtn"><span id="profileFollowers">0</span> Followers</button>
+  <button type="button" id="showFollowingBtn"><span id="profileFollowing">0</span> Following</button>
+</p>
+<div id="followList" class="hidden"></div>
+        <h3>Posts</h3>
+        <div id="profilePosts">
+          <!-- User's posts will be displayed here -->
+        </div>
+        </section>
+        <section id="notificationsPage" class="page hidden">
+          <h1>Notifications</h1>
+          <div id="notificationList"></div>
+        </section>
+        <section id="bookmarksPage" class="page hidden">
+          <h1>Bookmarks</h1>
+          <div id="bookmarksList"></div>
+        </section>
     </main>
 
     <aside class="right">
