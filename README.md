@@ -24,7 +24,7 @@ A beginner full-stack project inspired by X (formerly Twitter), developed as par
 
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/chethanv2852007-oss/x-clone
    cd backend
    ```
 
