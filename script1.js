@@ -31,7 +31,7 @@ for(let i=0; i<posts.length; i++){
   if(post.handle === `@${currentHandle}`){
     deleteButton=`<button type="button" class="delete-btn" data-id="${post.id}">Delete</button>`;
   }
-  feed.innerHTML += `
+  feedBox.innerHTML += `
   <div class="post">
     <strong>${post.handle}</strong> 
     <p>${post.content}</p>
